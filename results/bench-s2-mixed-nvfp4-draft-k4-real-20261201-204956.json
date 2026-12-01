@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "IMAGE": "vllm/vllm-openai:v0.34.0-aarch64",
+    "VARIANT": "fp8",
+    "MAX_NUM_SEQS": "64",
+    "MAX_MODEL_LEN": "8192",
+    "KV_CACHE_DTYPE": "fp8",
+    "GPU_UTIL": "0.45",
+    "MOE_BACKEND": "auto",
+    "MAX_NUM_BATCHED_TOKENS": "16384",
+    "SPEC_METHOD": "draft",
+    "SPEC_TOKENS": "3"
+  },
+  "args": {
+    "concurrency": [
+      32
+    ],
+    "duration": 60.0,
+    "warmup": 20.0,
+    "mode": "real",
+    "prefill_tokens": 2000,
+    "out_tokens": 512,
+    "prompts": null,
+    "kinds": "",
+    "tag": "s2-mixed-nvfp4-draft-k4"
+  },
+  "rows": [
+    {
+      "concurrency": 32,
+      "sum_out_tok_s": 686.5489462393657,
+      "sum_prompt_tok_s": 847.43126009869,
+      "req_s": 8.747226053867568,
+      "per_stream_decode_tok_s_p50": 24.724038383214154,
+      "ttft_p50_ms": 465.7367621548474,
+      "ttft_p95_ms": 615.8607471734285,
+      "avg_running": 28.766666666666666,
+      "completed_in_window": 525,
+      "errors": 0,
+      "first_error": null
+    }
+  ]
+}

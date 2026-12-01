@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "IMAGE": "vllm/vllm-openai:v0.34.0-aarch64",
+    "VARIANT": "nvfp4",
+    "MAX_NUM_SEQS": "64",
+    "MAX_MODEL_LEN": "8192",
+    "KV_CACHE_DTYPE": "fp8",
+    "GPU_UTIL": "0.45",
+    "MOE_BACKEND": "auto",
+    "MAX_NUM_BATCHED_TOKENS": "16384",
+    "SPEC_METHOD": "ngram",
+    "SPEC_TOKENS": "3"
+  },
+  "args": {
+    "concurrency": [
+      32,
+      64
+    ],
+    "duration": 60.0,
+    "warmup": 20.0,
+    "mode": "real",
+    "prefill_tokens": 2000,
+    "out_tokens": 512,
+    "tag": "ngram-k3"
+  },
+  "rows": [
+    {
+      "concurrency": 32,
+      "sum_out_tok_s": 363.2539555346254,
+      "sum_prompt_tok_s": 447.96100580240056,
+      "req_s": 4.315327698535362,
+      "per_stream_decode_tok_s_p50": 11.546033060496697,
+      "ttft_p50_ms": 269.80814803391695,
+      "ttft_p95_ms": 290.16513796523213,
+      "avg_running": 30.966666666666665,
+      "completed_in_window": 259,
+      "errors": 0,
+      "first_error": null
+    },
+    {
+      "concurrency": 64,
+      "sum_out_tok_s": 560.2248905979311,
+      "sum_prompt_tok_s": 707.2780935629584,
+      "req_s": 6.497196007291338,
+      "per_stream_decode_tok_s_p50": 8.92367995387821,
+      "ttft_p50_ms": 341.7361150495708,
+      "ttft_p95_ms": 356.6357768140733,
+      "avg_running": 62.333333333333336,
+      "completed_in_window": 390,
+      "errors": 0,
+      "first_error": null
+    }
+  ]
+}

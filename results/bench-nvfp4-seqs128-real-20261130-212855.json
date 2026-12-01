@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "IMAGE": "vllm/vllm-openai:v0.34.0-aarch64",
+    "VARIANT": "nvfp4",
+    "MAX_NUM_SEQS": "32",
+    "MAX_MODEL_LEN": "8192",
+    "KV_CACHE_DTYPE": "fp8",
+    "GPU_UTIL": "0.45",
+    "MOE_BACKEND": "auto",
+    "MAX_NUM_BATCHED_TOKENS": "16384"
+  },
+  "args": {
+    "concurrency": [
+      96,
+      128
+    ],
+    "duration": 60.0,
+    "warmup": 20.0,
+    "mode": "real",
+    "prefill_tokens": 2000,
+    "out_tokens": 512,
+    "tag": "nvfp4-seqs128"
+  },
+  "rows": [
+    {
+      "concurrency": 96,
+      "sum_out_tok_s": 923.2297699688155,
+      "sum_prompt_tok_s": 1109.4353519241915,
+      "req_s": 10.480833203573285,
+      "per_stream_decode_tok_s_p50": 9.867882728579552,
+      "ttft_p50_ms": 330.3524642251432,
+      "ttft_p95_ms": 359.2054611071944,
+      "avg_running": 93.86666666666666,
+      "completed_in_window": 629,
+      "errors": 0,
+      "first_error": null
+    },
+    {
+      "concurrency": 128,
+      "sum_out_tok_s": 1087.3947955164426,
+      "sum_prompt_tok_s": 1360.0348904177858,
+      "req_s": 12.395760853495439,
+      "per_stream_decode_tok_s_p50": 8.698408224484306,
+      "ttft_p50_ms": 371.7283299192786,
+      "ttft_p95_ms": 408.8035556487739,
+      "avg_running": 124.3,
+      "completed_in_window": 744,
+      "errors": 0,
+      "first_error": null
+    }
+  ]
+}

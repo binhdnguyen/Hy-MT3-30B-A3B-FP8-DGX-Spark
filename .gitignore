@@ -1,0 +1,17 @@
+# runtime state
+logs/
+cache/
+moe-configs/
+local.env
+__pycache__/
+*.pyc
+# MTP training artefacts (checkpoints are tens of GB) and third-party checkout
+mtp/outputs/
+mtp/cache/
+mtp/logs/
+mtp/docker/AngelSpec/
+mtp/docker/build.log
+# data: never commit translation corpora or captured tensors
+*.jsonl
+*.pt
+*.safetensors

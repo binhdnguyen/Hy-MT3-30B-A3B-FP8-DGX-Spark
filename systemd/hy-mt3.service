@@ -1,0 +1,21 @@
+# Optional user unit. NOT enabled by default: the GB10's 121 GiB are shared by every
+# model server on the box, so starting Hy-MT3 at boot can starve the others.
+#   mkdir -p ~/.config/systemd/user && cp systemd/hy-mt3.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user start hy-mt3      # manual start
+#   systemctl --user enable hy-mt3     # only if Hy-MT3 should own this Spark at boot
+#   (needs: loginctl enable-linger $USER)
+[Unit]
+Description=Hy-MT3-30B-A3B-FP8 translation server (vLLM, :8890)
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=%h/ai/Hy-MT3-30B-A3B-FP8-DGX-Spark
+ExecStart=/usr/bin/env bash %h/ai/Hy-MT3-30B-A3B-FP8-DGX-Spark/start.sh
+ExecStop=/usr/bin/env bash %h/ai/Hy-MT3-30B-A3B-FP8-DGX-Spark/stop.sh
+TimeoutStartSec=1200
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,83 @@
+# Hy-MT3-30B-A3B MTP drafter, online + colocated on ONE GB10: the vLLM target (FP8, prefill
+# only, hidden-state capture) and the FSDP trainer share the single GPU. Paths are the
+# container mounts made by mtp/train.sh.
+model:
+  target_model_path: /models/Hy-MT3-30B-A3B-FP8
+  trust_remote_code: true
+  draft_model_config: /work/configs/mtp_hymt3_draft_config.json
+dataset:
+  train_data_path: /data/train.angelspec.jsonl
+  eval_data_path: null
+  chat_template: hy-mt3
+  prompt_key: conversations
+  min_loss_tokens: 8
+  drop_overlength: true
+training:
+  colocate: true
+  training_num_nodes: 1
+  training_num_gpus_per_node: 1
+  mtp_packing: true
+  # USP (Ulysses) needs sp_size > 1; one GPU uses FlexAttention.
+  attention_backend: flex_attention
+  fsdp_strategy: REPLICATE
+  micro_batch_size: 1
+  prefetch_depth: 0
+  draft_accumulation_steps: 8
+  learning_rate: 5e-4
+  min_lr: 5e-5
+  weight_decay: 0.01
+  max_concurrent_batches: 1
+  max_grad_norm: 1.0
+  # 8192 keeps the trainer's activations (4 TTT steps x 120k-vocab logits) inside the
+  # unified-memory budget next to the colocated vLLM target; longer samples are dropped.
+  max_seq_length: 8192
+  num_epochs: 1
+  num_train_steps: null
+  seed: 42
+  ttt_length: 4
+  ploss_weights: [0.25, 0.25, 0.25, 0.25]
+  mtp_ttt_on_policy: true
+  mtp_draft_input_postnorm: true
+  fsdp_reduce_dtype: bfloat16
+  warmup_ratio: 0.04
+  gradient_checkpointing: true
+  # Unified-memory budget: never hold full [tokens x 120k vocab] logits for 4 TTT steps.
+  mtp_loss_checkpoint_chunks: true
+  mtp_argmax_chunk_size: 1024
+  mtp_alignment_chunk_size: 1024
+  train_env_vars: '{"ANGELSPEC_MTP_LOSS_CHUNK": "1024"}'
+  save_interval: 100
+  save_per_epoch: true
+  continual_training: false
+  distributed_timeout_minutes: 60
+inference:
+  inference_engine_type: vllm
+  inference_num_gpus: 1
+  inference_num_gpus_per_engine: 1
+  inference_num_gpus_per_node: 1
+  max_sample_pool_size: 64
+  inference_buffer_threshold: 16
+  inference_batch_size: 4
+  vllm:
+    tp_size: 1
+    mem_fraction_static: 0.30
+    extra_args:
+      max_num_batched_tokens: 8192
+      max_model_len: 8192
+      enforce_eager: true
+mooncake:
+  master_server_address: null
+  metadata_server: null
+  protocol: tcp
+  global_segment_size: 6GB
+  local_buffer_size: 2GB
+  enable_hard_pin: false
+output_dir: /work/outputs/hymt3-mtp
+cache_dir: /work/cache/hymt3-mtp
+model_download_dir: null
+logging:
+  report_to: none
+debug:
+  save_debug_train_data: null
+  debug_train_only: false
+  debug_inference_only: false
